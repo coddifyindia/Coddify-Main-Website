@@ -1,0 +1,30 @@
+// Prisma schema — source of truth for the database shape.
+// Hosted on Supabase Postgres; Prisma is the ORM/migration tool talking to it.
+// Prisma 7 moved connection URLs out of this file: the CLI (migrate/studio) reads
+// DIRECT_URL from prisma.config.ts, and the app's PrismaClient connects via the
+// @prisma/adapter-pg driver adapter using DATABASE_URL — see src/lib/db/prisma.ts.
+//
+// Run `npx prisma migrate dev --name init` once DATABASE_URL / DIRECT_URL are set to create
+// the leads table and generate the migration history (nothing here runs automatically).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Lead {
+  id           String   @id @default(uuid()) @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at")
+  name         String
+  businessName String   @map("business_name")
+  phone        String
+  email        String
+  businessType String   @map("business_type")
+  message      String
+  notified     Boolean  @default(false)
+
+  @@map("leads")
+}

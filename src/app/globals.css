@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  /* Brand palette: navy = trust/corporate, teal = warmth/CTA accent */
+  --color-brand-navy-950: #0a1f33;
+  --color-brand-navy-900: #0f2a43;
+  --color-brand-navy-700: #1e3a5f;
+  --color-brand-navy-500: #3b5876;
+  --color-brand-slate-600: #475569;
+  --color-brand-slate-400: #94a3b8;
+  --color-brand-teal-600: #0d9488;
+  --color-brand-teal-500: #14b8a6;
+  --color-brand-teal-100: #ccfbf1;
+  --color-brand-amber-500: #f59e0b;
+  --color-brand-bg: #f8fafc;
+  --color-brand-surface: #ffffff;
+  --color-brand-border: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand-navy-950: var(--color-brand-navy-950);
+  --color-brand-navy-900: var(--color-brand-navy-900);
+  --color-brand-navy-700: var(--color-brand-navy-700);
+  --color-brand-navy-500: var(--color-brand-navy-500);
+  --color-brand-slate-600: var(--color-brand-slate-600);
+  --color-brand-slate-400: var(--color-brand-slate-400);
+  --color-brand-teal-600: var(--color-brand-teal-600);
+  --color-brand-teal-500: var(--color-brand-teal-500);
+  --color-brand-teal-100: var(--color-brand-teal-100);
+  --color-brand-amber-500: var(--color-brand-amber-500);
+  --color-brand-bg: var(--color-brand-bg);
+  --color-brand-surface: var(--color-brand-surface);
+  --color-brand-border: var(--color-brand-border);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+body {
+  background: var(--color-brand-bg);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
