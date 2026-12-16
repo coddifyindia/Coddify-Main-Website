@@ -7,7 +7,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How fast can my website actually go live?",
     answer:
-      "Most websites are ready for your review in 7–10 days from when we have your requirements and reference sites. Larger Premium builds can take up to 14 days depending on scope.",
+      "Most websites are ready for your review in 7–10 days from when we have your requirements and reference sites.",
   },
   {
     question: "Do I have to pay anything in advance?",
@@ -32,7 +32,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Can I add features later, like payments or booking?",
     answer:
-      "Yes. Every addon — WhatsApp integration, payments, booking, a bilingual site, and more — can be added after launch at a flat ₹1,999 + GST each.",
+      "Yes. Every addon — WhatsApp integration, payments, booking, a bilingual site, and more — can be added after launch, starting from ₹1,499 + GST each.",
   },
   {
     question: "What happens after my free maintenance year ends?",

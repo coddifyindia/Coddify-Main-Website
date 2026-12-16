@@ -79,7 +79,7 @@ export const pricingTiers: PricingTier[] = [
     name: "Premium Website",
     price: 19999,
     priceLabel: "₹19,999",
-    delivery: "10–14 day delivery",
+    delivery: "7–10 day delivery",
     description:
       "A fully custom site for businesses that need dynamic content, bookings, or payments built in from day one.",
     features: [
