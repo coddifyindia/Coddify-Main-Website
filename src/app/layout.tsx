@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Manrope, Inter } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-});
-
-const inter = Inter({
+// DM Sans is the brand typeface (logo + "How we work" deck), used for headings and body.
+const dmSans = DM_Sans({
   variable: "--font-body",
   subsets: ["latin"],
 });
@@ -32,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable} h-full antialiased`}
+      className={`${dmSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-brand-bg text-foreground">
         {children}

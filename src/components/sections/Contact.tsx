@@ -18,18 +18,18 @@ export function Contact() {
             description="Fill in the form and we'll get back to you within 24 hours with a clear quote — no jargon, no pressure."
           />
           <div className="flex flex-col gap-4">
-            <a href={`mailto:${site.contactEmail}`} className="flex items-center gap-3 text-sm text-brand-navy-900">
-              <Mail className="size-5 text-brand-teal-600" />
+            <a href={`mailto:${site.contactEmail}`} className="flex items-center gap-3 text-sm text-brand-ink-900">
+              <Mail className="size-5 text-brand-violet-600" />
               {site.contactEmail}
             </a>
             {wa ? (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-brand-navy-900">
-                <MessageCircle className="size-5 text-brand-teal-600" />
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-brand-ink-900">
+                <MessageCircle className="size-5 text-brand-violet-600" />
                 Chat with us on WhatsApp
               </a>
             ) : null}
-            <span className="flex items-center gap-3 text-sm text-brand-navy-900">
-              <Clock className="size-5 text-brand-teal-600" />
+            <span className="flex items-center gap-3 text-sm text-brand-ink-900">
+              <Clock className="size-5 text-brand-violet-600" />
               We usually reply within 24 hours
             </span>
           </div>

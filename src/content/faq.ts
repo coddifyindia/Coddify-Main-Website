@@ -7,7 +7,17 @@ export const faqItems: FaqItem[] = [
   {
     question: "How fast can my website actually go live?",
     answer:
-      "A Starter Website is delivered in 7 days from when we have your content and approve the design direction. Business and Premium sites take 10–14 days depending on scope.",
+      "Most websites are ready for your review in 7–10 days from when we have your requirements and reference sites. Larger Premium builds can take up to 14 days depending on scope.",
+  },
+  {
+    question: "Do I have to pay anything in advance?",
+    answer:
+      "No. We finish the work, you check everything, and you pay only once you've confirmed you're happy with it. No advance, no deposit.",
+  },
+  {
+    question: "How many changes can I ask for?",
+    answer:
+      "As many as it takes. During review you can ask for changes until the website is right — that's part of the package, not an extra.",
   },
   {
     question: "What does '1 year free maintenance' actually cover?",

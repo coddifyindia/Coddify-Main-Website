@@ -14,11 +14,11 @@ export function FAQ() {
               key={item.question}
               className="group rounded-xl border border-brand-border bg-white p-5 open:shadow-sm"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-semibold text-brand-navy-900">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-semibold text-brand-ink-900">
                 {item.question}
-                <ChevronDown className="size-5 shrink-0 text-brand-slate-400 transition-transform group-open:rotate-180" />
+                <ChevronDown className="size-5 shrink-0 text-brand-muted-400 transition-transform group-open:rotate-180" />
               </summary>
-              <p className="mt-3 text-sm text-brand-slate-600">{item.answer}</p>
+              <p className="mt-3 text-sm text-brand-muted-600">{item.answer}</p>
             </details>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Logo } from "@/components/ui/Logo";
 import { site, whatsappLink } from "@/content/site";
 
 export function Footer() {
@@ -7,13 +8,10 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-brand-border bg-brand-navy-950 text-brand-slate-400">
+    <footer className="bg-brand-ink-950 text-brand-muted-200">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-3">
-          <span className="font-heading text-xl font-extrabold text-white">
-            {site.name}
-            <span className="text-brand-teal-500">.in</span>
-          </span>
+          <Logo tone="light" />
           <p className="text-sm">{site.subTagline}</p>
         </div>
 
@@ -21,7 +19,7 @@ export function Footer() {
           <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Quick links</h3>
           <a href="#services" className="text-sm hover:text-white">Services</a>
           <a href="#pricing" className="text-sm hover:text-white">Packages</a>
-          <a href="#process" className="text-sm hover:text-white">Process</a>
+          <a href="#process" className="text-sm hover:text-white">How we work</a>
           <a href="#faq" className="text-sm hover:text-white">FAQ</a>
         </div>
 

@@ -1,7 +1,7 @@
 export type Differentiator = {
   title: string;
   description: string;
-  icon: "IndianRupee" | "Zap" | "MessagesSquare" | "HeartHandshake";
+  icon: "IndianRupee" | "Code" | "MessagesSquare" | "HeartHandshake";
 };
 
 export const differentiators: Differentiator[] = [
@@ -11,9 +11,9 @@ export const differentiators: Differentiator[] = [
     icon: "IndianRupee",
   },
   {
-    title: "Modern tech, faster delivery",
-    description: "We build on the same stack fast-growing startups use, so dynamic features cost less and ship quicker.",
-    icon: "Zap",
+    title: "No templates, fully custom code",
+    description: "Your website isn't a copy of anyone else's — every page is coded around your business, on the same modern stack startups use.",
+    icon: "Code",
   },
   {
     title: "WhatsApp-first communication",

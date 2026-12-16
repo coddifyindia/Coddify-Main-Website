@@ -25,13 +25,13 @@ export function Services() {
             return (
               <div
                 key={service.id}
-                className="flex flex-col gap-4 rounded-2xl border border-brand-border bg-white p-6"
+                className="flex flex-col gap-4 rounded-2xl border border-brand-border bg-brand-surface p-6 transition-shadow hover:shadow-lg hover:shadow-brand-violet-600/10"
               >
-                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-navy-900/5 text-brand-navy-900">
+                <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-violet-100 text-brand-violet-600">
                   <Icon className="size-5" />
                 </span>
-                <h3 className="font-heading text-lg font-bold text-brand-navy-900">{service.title}</h3>
-                <p className="text-sm text-brand-slate-600">{service.description}</p>
+                <h3 className="font-heading text-lg font-bold text-brand-ink-900">{service.title}</h3>
+                <p className="text-sm text-brand-muted-600">{service.description}</p>
               </div>
             );
           })}

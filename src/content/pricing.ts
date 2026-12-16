@@ -31,6 +31,11 @@ export const maintenance = {
     "After your free year, continue maintenance for just ₹999/year, paid upfront. No monthly billing, no pressure to renew.",
 };
 
+export const paymentTerms = {
+  headline: "No advance payment — pay only when you're happy",
+  note: "We finish the work, you review it and ask for any changes, and you pay after you confirm it's complete.",
+};
+
 export const pricingTiers: PricingTier[] = [
   {
     id: "starter",

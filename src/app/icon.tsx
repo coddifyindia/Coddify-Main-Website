@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
+// Favicon: the Coddify "C with a dot" mark on the brand ink background.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -13,15 +14,20 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0f2a43",
+          background: "#150c27",
           borderRadius: 7,
-          color: "#14b8a6",
-          fontSize: 20,
-          fontWeight: 800,
-          fontFamily: "sans-serif",
         }}
       >
-        C
+        <svg width="26" height="26" viewBox="0 0 100 100">
+          <path
+            d="M70 24 A35 35 0 1 0 70 76"
+            fill="none"
+            stroke="#9b6bef"
+            strokeWidth="16"
+            strokeLinecap="round"
+          />
+          <circle cx="78" cy="50" r="9" fill="#b794f6" />
+        </svg>
       </div>
     ),
     { ...size },

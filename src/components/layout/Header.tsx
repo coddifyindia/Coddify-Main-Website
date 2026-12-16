@@ -4,12 +4,12 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { site } from "@/content/site";
+import { Logo } from "@/components/ui/Logo";
 
 const navLinks = [
   { href: "#services", label: "Services" },
   { href: "#pricing", label: "Packages" },
-  { href: "#process", label: "Process" },
+  { href: "#process", label: "How we work" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -19,9 +19,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-border bg-brand-surface/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
-        <a href="#top" className="font-heading text-xl font-extrabold text-brand-navy-900">
-          {site.name}
-          <span className="text-brand-teal-600">.in</span>
+        <a href="#top" aria-label="Coddify home">
+          <Logo />
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -29,7 +28,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-brand-slate-600 hover:text-brand-navy-900"
+              className="text-sm font-medium text-brand-muted-600 hover:text-brand-violet-600"
             >
               {link.label}
             </a>
@@ -44,7 +43,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-brand-navy-900 md:hidden"
+          className="inline-flex items-center justify-center rounded-md p-2 text-brand-ink-900 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -60,7 +59,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-brand-slate-600"
+                className="text-sm font-medium text-brand-muted-600"
                 onClick={() => setOpen(false)}
               >
                 {link.label}

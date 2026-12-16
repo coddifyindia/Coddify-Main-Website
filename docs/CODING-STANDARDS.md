@@ -94,11 +94,15 @@ automatically — after changing the schema, run `npx prisma migrate dev --name 
 ## Styling
 
 - Tailwind v4, configured via CSS (`src/app/globals.css`), not a `tailwind.config.js`.
-- Brand colors are theme tokens (`brand-navy-*`, `brand-teal-*`, `brand-slate-*`, `brand-bg`,
-  `brand-surface`, `brand-border`) defined once in `globals.css`. Use those tokens
-  (`bg-brand-teal-600`, `text-brand-navy-900`, ...) instead of raw Tailwind palette classes
-  (`bg-blue-600`) so the brand can be re-themed from one file.
-- Fonts: `font-heading` (Manrope) for headings, default `font-sans` (Inter) for body text.
+- Brand colors are theme tokens (`brand-ink-*`, `brand-violet-*`, `brand-mint-*`, `brand-muted-*`,
+  `brand-bg`, `brand-surface`, `brand-border`) defined once in `globals.css`, matching the Coddify
+  logo and the "How we work" deck. Use those tokens (`bg-brand-violet-600`, `text-brand-ink-900`,
+  ...) instead of raw Tailwind palette classes (`bg-purple-600`) so the brand can be re-themed
+  from one file. Violet is the primary accent; mint is a small secondary accent only.
+- Fonts: DM Sans (the brand typeface) for everything. `font-heading` and `font-sans` both map to
+  it; keep using `font-heading` on headings so a separate heading face can return later.
+- The logo is `components/ui/Logo.tsx` (SVG mark + text wordmark); the favicon and OG image
+  in `app/` draw the same mark.
 - The site intentionally ships one light theme, no dark mode — a deliberate choice for brand
   consistency, not an oversight. If dark mode is ever wanted, it needs a real design pass, not a
   `prefers-color-scheme` media query bolted onto the existing tokens.

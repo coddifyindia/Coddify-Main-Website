@@ -10,7 +10,7 @@ import { contactFormSchema, businessTypes, type ContactFormValues } from "@/lib/
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
 const inputClasses =
-  "w-full rounded-lg border border-brand-slate-400/35 bg-white px-4 py-2.5 text-sm text-brand-navy-900 placeholder:text-brand-slate-400 transition-colors duration-150 hover:border-brand-slate-400/60 focus:border-brand-teal-600 focus:outline-none focus:ring-2 focus:ring-brand-teal-600/25";
+  "w-full rounded-lg border border-brand-muted-400/35 bg-white px-4 py-2.5 text-sm text-brand-ink-900 placeholder:text-brand-muted-400 transition-colors duration-150 hover:border-brand-muted-400/60 focus:border-brand-violet-600 focus:outline-none focus:ring-2 focus:ring-brand-violet-600/25";
 
 // Native <select> arrows can't be styled directly — paint a custom chevron as a background
 // image instead of the OS default, so it matches the rest of the form's brand colors.
@@ -63,16 +63,16 @@ export function ContactForm() {
 
   if (submitState === "success") {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-brand-teal-600/30 bg-brand-teal-100/40 p-10 text-center">
-        <CheckCircle2 className="size-10 text-brand-teal-600" />
-        <h3 className="font-heading text-lg font-bold text-brand-navy-900">Thanks — we&apos;ve got it!</h3>
-        <p className="text-sm text-brand-slate-600">
+      <div className="flex flex-col items-center gap-3 rounded-2xl border border-brand-violet-600/30 bg-brand-violet-100/40 p-10 text-center">
+        <CheckCircle2 className="size-10 text-brand-violet-600" />
+        <h3 className="font-heading text-lg font-bold text-brand-ink-900">Thanks — we&apos;ve got it!</h3>
+        <p className="text-sm text-brand-muted-600">
           We&apos;ll get back to you within 24 hours. You can also reach us directly on WhatsApp if it&apos;s urgent.
         </p>
         <button
           type="button"
           onClick={() => setSubmitState("idle")}
-          className="text-sm font-semibold text-brand-teal-600 underline underline-offset-2"
+          className="text-sm font-semibold text-brand-violet-600 underline underline-offset-2"
         >
           Send another enquiry
         </button>
@@ -169,7 +169,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitState === "submitting"}
-        className="group inline-flex items-center justify-center gap-2 self-start rounded-full bg-brand-teal-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-brand-teal-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-teal-500 hover:shadow-lg hover:shadow-brand-teal-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
+        className="group inline-flex items-center justify-center gap-2 self-start rounded-full bg-brand-violet-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-brand-violet-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-violet-700 hover:shadow-lg hover:shadow-brand-violet-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
       >
         {submitState === "submitting" ? "Sending..." : "Send enquiry"}
         {submitState === "submitting" ? (
@@ -202,7 +202,7 @@ function Field({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-brand-navy-900">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-brand-ink-900">
         {label}
       </label>
       {cloneElement(children, {

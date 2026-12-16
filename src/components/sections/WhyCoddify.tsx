@@ -1,11 +1,11 @@
-import { IndianRupee, Zap, MessagesSquare, HeartHandshake, type LucideIcon } from "lucide-react";
+import { IndianRupee, Code, MessagesSquare, HeartHandshake, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { differentiators } from "@/content/differentiators";
 
 const iconMap: Record<string, LucideIcon> = {
   IndianRupee,
-  Zap,
+  Code,
   MessagesSquare,
   HeartHandshake,
 };
@@ -25,9 +25,11 @@ export function WhyCoddify() {
             const Icon = iconMap[item.icon];
             return (
               <div key={item.title} className="flex flex-col gap-3 rounded-2xl border border-brand-border bg-white p-5">
-                <Icon className="size-5 text-brand-teal-600" />
-                <h3 className="font-heading text-sm font-bold text-brand-navy-900">{item.title}</h3>
-                <p className="text-sm text-brand-slate-600">{item.description}</p>
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-violet-100 text-brand-violet-600">
+                  <Icon className="size-5" />
+                </span>
+                <h3 className="font-heading text-base font-bold text-brand-ink-900">{item.title}</h3>
+                <p className="text-sm text-brand-muted-600">{item.description}</p>
               </div>
             );
           })}

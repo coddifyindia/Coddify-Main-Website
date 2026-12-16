@@ -2,9 +2,9 @@ export const site = {
   name: "Coddify",
   domain: "coddify.in",
   url: "https://coddify.in",
-  tagline: "Professional websites at prices built for Indian businesses.",
+  tagline: "Custom websites for Indian businesses, live in 7–10 days.",
   subTagline:
-    "No premium tax — just fast, reliable websites that help your business show up online.",
+    "No templates, revisions until you're happy, and no advance payment — you pay only when it's done.",
   description:
     "Coddify builds fast, affordable, professional websites for Indian small businesses — landing pages, business sites, and custom web apps with WhatsApp, Google Business, and payment integrations built in.",
   contactEmail:

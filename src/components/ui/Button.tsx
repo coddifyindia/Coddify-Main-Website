@@ -1,18 +1,20 @@
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "ghostDark";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-teal-600 text-white hover:bg-brand-teal-500 shadow-sm shadow-brand-teal-600/20",
-  secondary:
-    "bg-brand-navy-900 text-white hover:bg-brand-navy-700",
+    "bg-brand-violet-600 text-white hover:bg-brand-violet-700 shadow-md shadow-brand-violet-600/25",
+  secondary: "bg-brand-ink-900 text-white hover:bg-brand-ink-700",
   ghost:
-    "bg-transparent text-brand-navy-900 border border-brand-border hover:bg-white",
+    "bg-transparent text-brand-ink-900 border border-brand-border hover:border-brand-violet-400 hover:bg-white",
+  // For use on dark (ink) backgrounds.
+  ghostDark:
+    "bg-transparent text-white border border-brand-violet-400/40 hover:border-brand-violet-400 hover:bg-white/5",
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal-600 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet-600 disabled:opacity-50 disabled:pointer-events-none";
 
 type CommonProps = {
   variant?: ButtonVariant;

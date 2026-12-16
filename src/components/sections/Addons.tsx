@@ -18,12 +18,12 @@ export function Addons() {
               key={addon.id}
               className="flex flex-col gap-3 rounded-xl border border-brand-border bg-white p-5"
             >
-              <span className="inline-flex size-9 items-center justify-center rounded-lg bg-brand-teal-100 text-brand-teal-600">
+              <span className="inline-flex size-9 items-center justify-center rounded-lg bg-brand-violet-100 text-brand-violet-600">
                 <Plus className="size-4" />
               </span>
-              <h3 className="font-heading text-sm font-bold text-brand-navy-900">{addon.name}</h3>
-              <p className="text-sm text-brand-slate-600">{addon.description}</p>
-              <span className="mt-auto text-sm font-semibold text-brand-navy-900">
+              <h3 className="font-heading text-sm font-bold text-brand-ink-900">{addon.name}</h3>
+              <p className="text-sm text-brand-muted-600">{addon.description}</p>
+              <span className="mt-auto text-sm font-semibold text-brand-ink-900">
                 ₹{addon.price.toLocaleString("en-IN")} {gstNote}
               </span>
             </div>

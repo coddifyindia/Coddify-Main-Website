@@ -17,7 +17,7 @@ export default function Image() {
           justifyContent: "center",
           gap: 24,
           padding: "80px 96px",
-          background: "linear-gradient(135deg, #0a1f33 0%, #0f2a43 55%, #0d9488 100%)",
+          background: "radial-gradient(circle at 85% 10%, #4b2399 0%, #221640 40%, #150c27 75%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -25,35 +25,29 @@ export default function Image() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 12,
+            gap: 16,
             fontSize: 40,
             fontWeight: 800,
             color: "white",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              background: "#14b8a6",
-              color: "#0a1f33",
-              fontSize: 32,
-              fontWeight: 800,
-            }}
-          >
-            C
-          </div>
-          {site.name}
-          <span style={{ color: "#5eead4" }}>.in</span>
+          <svg width="56" height="56" viewBox="0 0 100 100">
+            <path
+              d="M70 24 A35 35 0 1 0 70 76"
+              fill="none"
+              stroke="#9b6bef"
+              strokeWidth="15"
+              strokeLinecap="round"
+            />
+            <circle cx="78" cy="50" r="8" fill="#b794f6" />
+          </svg>
+          <span style={{ letterSpacing: 8 }}>CODDIF</span>
+          <span style={{ color: "#b794f6", letterSpacing: 8, marginLeft: -12 }}>Y</span>
         </div>
         <div style={{ display: "flex", fontSize: 52, fontWeight: 800, color: "white", maxWidth: 980 }}>
           {site.tagline}
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#cbd5e1", maxWidth: 900 }}>
+        <div style={{ display: "flex", fontSize: 28, color: "#c7bfdd", maxWidth: 900 }}>
           {site.subTagline}
         </div>
       </div>
