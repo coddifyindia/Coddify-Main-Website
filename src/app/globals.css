@@ -1,59 +1,24 @@
 @import "tailwindcss";
+/*
+ * Brand tokens come from the Coddify design system (design-system/tokens.json → build.mjs).
+ * It defines the brand palette (brand-ink-*, brand-violet-*, brand-mint-*, brand-muted-*,
+ * brand-bg/surface/border), semantic colours (bg, surface, fg, accent, action, mint ...)
+ * with a light and an "ink" theme, type sizes, radii and shadows. Change values there, not here.
+ */
+@import "../../design-system/tailwind.css";
 
 :root {
-  --background: #f6f3fc;
-  --foreground: #1b1233;
-
-  /*
-   * Brand palette — matches the Coddify logo and the "How we work" deck.
-   * ink    = deep purple-navy (dark backgrounds, headings)
-   * violet = the logo purple (primary accent, CTAs)
-   * mint   = small secondary accent (used sparingly, e.g. "we do this" tags)
-   * muted  = body/secondary text tones
-   */
-  --color-brand-ink-950: #150c27;
-  --color-brand-ink-900: #1b1233;
-  --color-brand-ink-800: #221640;
-  --color-brand-ink-700: #3a2a63;
-  --color-brand-violet-700: #5b2fb8;
-  --color-brand-violet-600: #7442db;
-  --color-brand-violet-400: #b794f6;
-  --color-brand-violet-100: #ede5fb;
-  --color-brand-mint-700: #17705f;
-  --color-brand-mint-400: #3ccfb4;
-  --color-brand-mint-100: #ddf5ef;
-  --color-brand-muted-600: #4e4766;
-  --color-brand-muted-400: #6f6889;
-  --color-brand-muted-200: #c7bfdd;
-  --color-brand-bg: #f6f3fc;
-  --color-brand-surface: #fdfcff;
-  --color-brand-border: #e4ddf3;
+  --background: var(--brand-bg);
+  --foreground: var(--brand-ink-900);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-brand-ink-950: var(--color-brand-ink-950);
-  --color-brand-ink-900: var(--color-brand-ink-900);
-  --color-brand-ink-800: var(--color-brand-ink-800);
-  --color-brand-ink-700: var(--color-brand-ink-700);
-  --color-brand-violet-700: var(--color-brand-violet-700);
-  --color-brand-violet-600: var(--color-brand-violet-600);
-  --color-brand-violet-400: var(--color-brand-violet-400);
-  --color-brand-violet-100: var(--color-brand-violet-100);
-  --color-brand-mint-700: var(--color-brand-mint-700);
-  --color-brand-mint-400: var(--color-brand-mint-400);
-  --color-brand-mint-100: var(--color-brand-mint-100);
-  --color-brand-muted-600: var(--color-brand-muted-600);
-  --color-brand-muted-400: var(--color-brand-muted-400);
-  --color-brand-muted-200: var(--color-brand-muted-200);
-  --color-brand-bg: var(--color-brand-bg);
-  --color-brand-surface: var(--color-brand-surface);
-  --color-brand-border: var(--color-brand-border);
-
-  --font-sans: var(--font-body);
-  --font-heading: var(--font-body);
+  /* next/font loads DM Sans under a generated family name exposed as --font-body. */
+  --font-sans: var(--font-body), Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-body), Arial, Helvetica, sans-serif;
 }
 
 html {
@@ -63,5 +28,5 @@ html {
 body {
   background: var(--color-brand-bg);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
 }

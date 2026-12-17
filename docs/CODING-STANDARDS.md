@@ -94,11 +94,14 @@ automatically — after changing the schema, run `npx prisma migrate dev --name 
 ## Styling
 
 - Tailwind v4, configured via CSS (`src/app/globals.css`), not a `tailwind.config.js`.
-- Brand colors are theme tokens (`brand-ink-*`, `brand-violet-*`, `brand-mint-*`, `brand-muted-*`,
-  `brand-bg`, `brand-surface`, `brand-border`) defined once in `globals.css`, matching the Coddify
-  logo and the "How we work" deck. Use those tokens (`bg-brand-violet-600`, `text-brand-ink-900`,
-  ...) instead of raw Tailwind palette classes (`bg-purple-600`) so the brand can be re-themed
-  from one file. Violet is the primary accent; mint is a small secondary accent only.
+- Brand colors, type sizes, radii and shadows come from the Coddify design system in
+  `design-system/` (source: `design-system/tokens.json`; `npm run tokens` regenerates
+  `tokens.css`, `tailwind.css` and `tokens.ts`). `globals.css` imports `design-system/tailwind.css`.
+  Use the tokens (`bg-brand-violet-600`, `text-brand-ink-900`, or the semantic `bg-surface`,
+  `text-fg-muted`, `bg-action`, ...) instead of raw Tailwind palette classes (`bg-purple-600`) so the
+  brand can be re-themed from one file. Violet is the primary accent; mint is a small secondary
+  accent only. Change a value in `tokens.json`, never in the generated files;
+  `design-system/tokens.test.ts` fails if they drift or a text colour drops below WCAG contrast.
 - Fonts: DM Sans (the brand typeface) for everything. `font-heading` and `font-sans` both map to
   it; keep using `font-heading` on headings so a separate heading face can return later.
 - The logo is `components/ui/Logo.tsx` (SVG mark + text wordmark); the favicon and OG image
