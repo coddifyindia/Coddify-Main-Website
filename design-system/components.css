@@ -4,7 +4,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=JetBrains+Mono:wght@400;600&display=swap");
 
 .cd { font-family: var(--font-sans); color: var(--fg); background: var(--bg); line-height: 1.55; }
-[data-theme="ink"] .cd, .cd[data-theme="ink"] { color: var(--fg); background: var(--bg); }
+[data-theme="ink"], .theme-ink { color: var(--fg); background-color: var(--bg); }
 .cd *, .cd *::before, .cd *::after { box-sizing: border-box; }
 
 /* Logo: mark + spaced wordmark, last Y in accent */
@@ -21,6 +21,7 @@
 .cd-btn--primary:hover { background: var(--action-hover); }
 .cd-btn--secondary { background: var(--brand-ink-900); color: #ffffff; }
 .cd-btn--secondary:hover { background: var(--brand-ink-700); }
+[data-theme="ink"] .cd-btn--secondary, .theme-ink .cd-btn--secondary { background: var(--tint); color: var(--fg); }
 .cd-btn--ghost { background: transparent; color: var(--fg); border-color: var(--line-strong); }
 .cd-btn--ghost:hover { border-color: var(--accent); background: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .cd-btn { transition: none; } }
@@ -88,7 +89,7 @@
 .cd-option--pick { border-color: var(--action); }
 
 /* Numbered steps with You / We owners */
-.cd-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: var(--space-3); counter-reset: cd-step; }
+.cd-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: var(--space-3); counter-reset: cd-step; }
 .cd-steps li { counter-increment: cd-step; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-2xl); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
 .cd-steps li::before { content: counter(cd-step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--action); color: var(--on-action); font-weight: 800; }
 .cd-steps li.we::before { background: var(--brand-mint-700); color: #ffffff; }
