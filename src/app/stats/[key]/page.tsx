@@ -109,7 +109,7 @@ export default async function StatsPage({ params, searchParams }: PageProps<"/st
         />
         <StatsTable
           title="Which pages they opened"
-          columns={["Page", "Times opened", "Opened first", "Enquiries"]}
+          columns={["Page", "Views", "First", "Enquiries"]}
           rows={stats.byPage.map((row) => ({
             key: row.key,
             label: row.key === "unknown" ? "Not recorded" : pageLabel(row.key),

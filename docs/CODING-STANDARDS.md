@@ -42,6 +42,9 @@ lives in `src/content/*.ts` as typed data, not inline in JSX. Components map ove
 Why: the founders will change prices, wording, and packages far more often than they'll change
 layout. A pricing update should mean editing `content/pricing.ts`, not touching a component.
 
+New public page? Add it to `src/content/pages.ts`, which feeds the sitemap and visitor statistics.
+New tracker, form field or outside service? Update the Privacy page in `src/content/legal.ts` too.
+
 Small structural strings (button labels tied to one specific CTA, aria-labels) can stay inline.
 
 ## Components: Server vs Client
@@ -52,7 +55,8 @@ Components are Server Components by default. Add `"use client"` only when the co
 - browser-only APIs
 - React hooks (`useState`, `useEffect`, etc.)
 
-Currently client components: `Header` (mobile menu state), `ContactForm` (react-hook-form).
+Currently client components: `Header` (mobile menu state), `ContactForm` (react-hook-form),
+`VisitCounter` and `MarkAsTeam` (visitor statistics).
 Everything else is a Server Component — keep it that way; don't add `"use client"` speculatively.
 
 ## Route Handlers vs Server Actions
