@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { works } from "@/content/works";
 
@@ -41,20 +42,30 @@ export function WorksGrid() {
                 </div>
                 <h2 className="font-heading text-xl font-bold text-brand-ink-900">{work.name}</h2>
                 <p className="text-sm text-brand-muted-600">{work.description}</p>
-                {/* The ::after layer makes the whole card clickable through this one link. */}
-                <a
-                  href={work.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${work.name} (opens in a new tab)`}
-                  className="mt-auto inline-flex w-fit items-center gap-1.5 pt-1 text-sm font-semibold text-brand-violet-600 outline-none after:absolute after:inset-0 group-hover:text-brand-violet-700"
-                >
-                  Visit website
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                  />
-                </a>
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm font-semibold">
+                  {/* The ::after layer makes the whole card open the story. */}
+                  <Link
+                    href={`/works/${work.id}`}
+                    aria-label={`Read the ${work.name} story`}
+                    className="inline-flex items-center gap-1.5 text-brand-violet-600 outline-none after:absolute after:inset-0 group-hover:text-brand-violet-700"
+                  >
+                    Read the story
+                    <ArrowRight
+                      aria-hidden
+                      className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    />
+                  </Link>
+                  <a
+                    href={work.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${work.name} (opens in a new tab)`}
+                    className="relative z-10 inline-flex items-center gap-1.5 text-brand-muted-600 hover:text-brand-violet-700"
+                  >
+                    Visit website
+                    <ArrowUpRight aria-hidden className="size-4" />
+                  </a>
+                </div>
               </div>
             </li>
           ))}

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WorksCta } from "@/components/sections/WorksCta";
 import { WorksGrid } from "@/components/sections/WorksGrid";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/content/site";
 import { worksPage } from "@/content/works";
@@ -45,15 +45,7 @@ export default function WorksPage() {
 
         <WorksGrid />
 
-        <section className="border-t border-brand-border bg-brand-surface py-16 sm:py-20">
-          <Container className="flex flex-col items-center gap-5 text-center">
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-brand-ink-900 sm:text-4xl">
-              {worksPage.ctaTitle}
-            </h2>
-            <p className="max-w-xl text-brand-muted-600">{worksPage.ctaDescription}</p>
-            <Button href="/#contact">Get a Free Quote</Button>
-          </Container>
-        </section>
+        <WorksCta />
       </main>
       <Footer />
     </>
