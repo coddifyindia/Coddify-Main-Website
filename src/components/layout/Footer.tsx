@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { legalLinks, navLinks } from "@/content/navigation";
-import { site, whatsappLink } from "@/content/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { site } from "@/content/site";
 
 export function Footer() {
-  const wa = whatsappLink();
   const year = new Date().getFullYear();
 
   return (
@@ -32,12 +34,10 @@ export function Footer() {
             <Mail className="size-4 shrink-0" />
             {site.contactEmail}
           </a>
-          {wa ? (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="flex w-fit items-center gap-2 py-1.5 text-sm hover:text-white">
-              <MessageCircle className="size-4 shrink-0" />
-              Chat on WhatsApp
-            </a>
-          ) : null}
+          <WhatsAppLink className="flex w-fit items-center gap-2 py-1.5 text-sm hover:text-white">
+            <WhatsAppIcon className="size-4 shrink-0" />
+            Chat on WhatsApp
+          </WhatsAppLink>
           <span className="flex items-center gap-2 py-1.5 text-sm">
             <MapPin className="size-4 shrink-0" />
             {site.location}
@@ -64,6 +64,7 @@ export function Footer() {
           </nav>
         </Container>
       </div>
+      <WhatsAppButton />
     </footer>
   );
 }

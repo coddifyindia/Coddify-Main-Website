@@ -1,12 +1,12 @@
-import { Mail, MessageCircle, Clock } from "lucide-react";
+import { Mail, Clock } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { site, whatsappLink } from "@/content/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { site } from "@/content/site";
 
 export function Contact() {
-  const wa = whatsappLink();
-
   return (
     <section id="contact" className="bg-brand-bg py-14 sm:py-20">
       <Container className="grid gap-8 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr]">
@@ -22,12 +22,10 @@ export function Contact() {
               <Mail className="size-5 text-brand-violet-600" />
               {site.contactEmail}
             </a>
-            {wa ? (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-brand-ink-900">
-                <MessageCircle className="size-5 text-brand-violet-600" />
-                Chat with us on WhatsApp
-              </a>
-            ) : null}
+            <WhatsAppLink className="flex w-fit items-center gap-3 text-sm text-brand-ink-900">
+              <WhatsAppIcon className="size-5 text-brand-violet-600" />
+              Chat with us on WhatsApp
+            </WhatsAppLink>
             <span className="flex items-center gap-3 text-sm text-brand-ink-900">
               <Clock className="size-5 text-brand-violet-600" />
               We usually reply within 24 hours

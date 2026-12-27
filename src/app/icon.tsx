@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { mark } from "@/components/ui/logo-shapes";
 
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
@@ -18,15 +19,22 @@ export default function Icon() {
           borderRadius: 7,
         }}
       >
-        <svg width="26" height="26" viewBox="0 0 100 100">
+        <svg width="22" height="24" viewBox={mark.viewBox}>
+          <defs>
+            <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="16" y1="8" x2="70" y2="92">
+              {mark.gradient.map((stop) => (
+                <stop key={stop.offset} offset={stop.offset} stopColor={stop.color} />
+              ))}
+            </linearGradient>
+          </defs>
           <path
-            d="M70 24 A35 35 0 1 0 70 76"
+            d={mark.ring}
             fill="none"
-            stroke="#9b6bef"
-            strokeWidth="16"
+            stroke="url(#mark)"
+            strokeWidth={mark.ringWidth}
             strokeLinecap="round"
           />
-          <circle cx="78" cy="50" r="9" fill="#b794f6" />
+          <circle cx={mark.dot.cx} cy={mark.dot.cy} r={mark.dot.r} fill="url(#mark)" />
         </svg>
       </div>
     ),

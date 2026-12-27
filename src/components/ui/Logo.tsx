@@ -1,31 +1,30 @@
+import { mark, wordmark } from "@/components/ui/logo-shapes";
 import { cn } from "@/lib/utils";
 
-/**
- * Coddify logo: the "C with a dot" mark plus the spaced CODDIFY wordmark
- * (last letter in brand violet), redrawn as SVG/text from the brand logo.
- */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" className={cn("size-8", className)}>
+    <svg viewBox={mark.viewBox} aria-hidden="true" className={cn("h-8 w-auto shrink-0", className)}>
       <defs>
-        <linearGradient id="coddify-mark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#c58cf7" />
-          <stop offset="55%" stopColor="#8a55e6" />
-          <stop offset="100%" stopColor="#5b2fb8" />
+        {/* userSpaceOnUse: one gradient runs across the ring and the dot together. */}
+        <linearGradient id="coddify-mark" gradientUnits="userSpaceOnUse" x1="16" y1="8" x2="70" y2="92">
+          {mark.gradient.map((stop) => (
+            <stop key={stop.offset} offset={stop.offset} stopColor={stop.color} />
+          ))}
         </linearGradient>
       </defs>
       <path
-        d="M70 24 A35 35 0 1 0 70 76"
+        d={mark.ring}
         fill="none"
         stroke="url(#coddify-mark)"
-        strokeWidth="15"
+        strokeWidth={mark.ringWidth}
         strokeLinecap="round"
       />
-      <circle cx="78" cy="50" r="8" fill="#7442db" />
+      <circle {...mark.dot} fill="url(#coddify-mark)" />
     </svg>
   );
 }
 
+/** The mark beside the CODDIFY lettering. Decorative: name the link or heading around it. */
 export function Logo({
   tone = "dark",
   className,
@@ -34,17 +33,23 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-3", className)}>
       <LogoMark />
-      <span
-        className={cn(
-          "text-lg font-semibold tracking-[0.22em]",
-          tone === "dark" ? "text-brand-ink-900" : "text-white",
-        )}
+      <svg
+        viewBox={wordmark.viewBox}
+        aria-hidden="true"
+        className={cn("h-3.5 w-auto shrink-0", tone === "dark" ? "text-brand-ink-900" : "text-white")}
       >
-        CODDIF
-        <span className={tone === "dark" ? "text-brand-violet-600" : "text-brand-violet-400"}>Y</span>
-      </span>
+        <g fill="none" stroke="currentColor" strokeWidth={wordmark.strokeWidth}>
+          <path d={wordmark.c} />
+          <circle {...wordmark.o} />
+        </g>
+        <path d={wordmark.ddif} fill="currentColor" fillRule="evenodd" />
+        <path
+          d={wordmark.y}
+          className={tone === "dark" ? "fill-brand-violet-600" : "fill-brand-violet-400"}
+        />
+      </svg>
     </span>
   );
 }

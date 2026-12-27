@@ -27,7 +27,8 @@ export const promises: BrandPromise[] = [
 export const hero = {
   eyebrow: "Web design for Indian businesses",
   title: "Custom websites, built from scratch",
-  titleHighlight: "and live in 7–10 days.",
+  // \u2060 and \u00a0 stop a line break inside "7–10 days".
+  titleHighlight: "and live in 7–\u206010\u00a0days.",
   description:
     "No templates and no advance payment. Tell us what you need, review the finished site, ask for changes until you're happy, and pay only at the end.",
 } as const;

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { mark, wordmark } from "@/components/ui/logo-shapes";
 import { site } from "@/content/site";
 
 export const alt = `${site.name} — ${site.tagline}`;
@@ -25,24 +26,39 @@ export default function Image() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 16,
-            fontSize: 40,
-            fontWeight: 800,
-            color: "white",
+            gap: 24,
           }}
         >
-          <svg width="56" height="56" viewBox="0 0 100 100">
+          <svg width="59" height="64" viewBox={mark.viewBox}>
+            <defs>
+              <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="16" y1="8" x2="70" y2="92">
+                {mark.gradient.map((stop) => (
+                  <stop key={stop.offset} offset={stop.offset} stopColor={stop.color} />
+                ))}
+              </linearGradient>
+            </defs>
             <path
-              d="M70 24 A35 35 0 1 0 70 76"
+              d={mark.ring}
               fill="none"
-              stroke="#9b6bef"
-              strokeWidth="15"
+              stroke="url(#mark)"
+              strokeWidth={mark.ringWidth}
               strokeLinecap="round"
             />
-            <circle cx="78" cy="50" r="8" fill="#b794f6" />
+            <circle cx={mark.dot.cx} cy={mark.dot.cy} r={mark.dot.r} fill="url(#mark)" />
           </svg>
-          <span style={{ letterSpacing: 8 }}>CODDIF</span>
-          <span style={{ color: "#b794f6", letterSpacing: 8, marginLeft: -12 }}>Y</span>
+          <svg width="232" height="28" viewBox={wordmark.viewBox}>
+            <path d={wordmark.c} fill="none" stroke="white" strokeWidth={wordmark.strokeWidth} />
+            <circle
+              cx={wordmark.o.cx}
+              cy={wordmark.o.cy}
+              r={wordmark.o.r}
+              fill="none"
+              stroke="white"
+              strokeWidth={wordmark.strokeWidth}
+            />
+            <path d={wordmark.ddif} fill="white" fillRule="evenodd" />
+            <path d={wordmark.y} fill="#b794f6" />
+          </svg>
         </div>
         <div style={{ display: "flex", fontSize: 52, fontWeight: 800, color: "white", maxWidth: 980 }}>
           {site.tagline}

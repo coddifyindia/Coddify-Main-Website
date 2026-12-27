@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { isPublicPage } from "@/content/pages";
-import { recordView } from "@/lib/db/stats";
+import { recordEvent } from "@/lib/db/stats";
 import { trafficSources } from "@/lib/stats/sources";
 
 const visitSchema = z.object({
+  event: z.enum(["view", "whatsapp"]),
   page: z.string().refine(isPublicPage),
   source: z.enum(trafficSources),
   isNew: z.boolean(),
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await recordView(parsed.data);
+    await recordEvent(parsed.data);
   } catch (error) {
     console.error("Failed to count a visit", error);
     return new Response(null, { status: 500 });

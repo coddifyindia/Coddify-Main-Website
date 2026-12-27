@@ -33,6 +33,24 @@ export function currentVisit(path: string): Visit & { isNew: boolean } {
   return { ...visit, isNew: !fromOwnSite };
 }
 
+/**
+ * Adds one to a daily total. The server keeps the list of public pages and ignores anything
+ * else, such as a 404.
+ */
+export function count(event: "view" | "whatsapp", page: string): void {
+  if (page.startsWith("/stats/") || navigator.webdriver || isTeam()) return;
+
+  const { source, isNew } = currentVisit(page);
+  fetch("/api/visit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ event, page, source, isNew }),
+    keepalive: true,
+  }).catch(() => {
+    // A missed count must never bother the visitor.
+  });
+}
+
 /** Browsers that have opened the statistics page belong to the team and aren't counted. */
 export function markAsTeam(): void {
   try {

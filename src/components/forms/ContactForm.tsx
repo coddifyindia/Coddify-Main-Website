@@ -5,7 +5,7 @@ import { useState, cloneElement, type ReactElement } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, CheckCircle2, AlertCircle, ArrowRight, TriangleAlert } from "lucide-react";
-import { site } from "@/content/site";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { currentVisit } from "@/lib/stats/visit";
 import { cn } from "@/lib/utils";
 import { contactFormSchema, businessTypes, type ContactFormValues } from "@/lib/validations/contact";
@@ -73,7 +73,11 @@ export function ContactForm() {
         <CheckCircle2 className="size-10 text-brand-violet-600" />
         <h3 className="font-heading text-lg font-bold text-brand-ink-900">Thanks — we&apos;ve got it!</h3>
         <p className="text-sm text-brand-muted-600">
-          We&apos;ll get back to you within 24 hours. If it&apos;s urgent, write to {site.contactEmail}.
+          We&apos;ll get back to you within 24 hours. If it&apos;s urgent,{" "}
+          <WhatsAppLink className="font-semibold text-brand-violet-600 underline underline-offset-2">
+            message us on WhatsApp
+          </WhatsAppLink>
+          .
         </p>
         <button
           type="button"

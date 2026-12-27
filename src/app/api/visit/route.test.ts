@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
-const recordView = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/db/stats", () => ({ recordView }));
+const recordEvent = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/db/stats", () => ({ recordEvent }));
 
-const visit = { page: "/", source: "google", isNew: true };
+const visit = { event: "view", page: "/", source: "google", isNew: true };
 
 function makeRequest(body: unknown, headers: Record<string, string> = {}) {
   return new Request("http://localhost/api/visit", {
@@ -15,11 +15,11 @@ function makeRequest(body: unknown, headers: Record<string, string> = {}) {
 }
 
 describe("POST /api/visit", () => {
-  beforeEach(() => recordView.mockReset());
+  beforeEach(() => recordEvent.mockReset());
 
   it("counts a visit to a public page", async () => {
     expect((await POST(makeRequest(visit))).status).toBe(204);
-    expect(recordView).toHaveBeenCalledWith(visit);
+    expect(recordEvent).toHaveBeenCalledWith(visit);
   });
 
   it.each([
@@ -27,7 +27,7 @@ describe("POST /api/visit", () => {
     ["unknown source", { ...visit, source: "https://example.com/?email=a@b.c" }],
   ])("rejects an %s", async (_name, body) => {
     expect((await POST(makeRequest(body))).status).toBe(400);
-    expect(recordView).not.toHaveBeenCalled();
+    expect(recordEvent).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -35,6 +35,6 @@ describe("POST /api/visit", () => {
     ["other websites", { "Sec-Fetch-Site": "cross-site" }],
   ])("ignores %s", async (_name, headers) => {
     expect((await POST(makeRequest(visit, headers))).status).toBe(204);
-    expect(recordView).not.toHaveBeenCalled();
+    expect(recordEvent).not.toHaveBeenCalled();
   });
 });

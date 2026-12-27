@@ -50,9 +50,9 @@ export default async function StatsPage({ params, searchParams }: PageProps<"/st
 
   const tiles = [
     { label: "Visits", value: count(stats.visits) },
-    { label: "Pages viewed", value: count(stats.views) },
-    { label: "Enquiries", value: count(stats.enquiries) },
-    { label: "Visits that became enquiries", value: rate(stats.enquiries - unrecorded, stats.visits) },
+    { label: "Enquiry forms sent", value: count(stats.enquiries) },
+    { label: "WhatsApp taps", value: count(stats.whatsapp) },
+    { label: "Visits that sent the form", value: rate(stats.enquiries - unrecorded, stats.visits) },
   ];
 
   return (
@@ -100,25 +100,25 @@ export default async function StatsPage({ params, searchParams }: PageProps<"/st
 
         <StatsTable
           title="How people found us"
-          columns={["Came from", "Visits", "Enquiries", "Rate"]}
+          columns={["Came from", "Visits", "WhatsApp", "Forms"]}
           rows={stats.bySource.map((row) => ({
             key: row.key,
             label: sourceLabel(row.key),
-            values: [count(row.visits), count(row.enquiries), rate(row.enquiries, row.visits)],
+            values: [count(row.visits), count(row.whatsapp), count(row.enquiries)],
           }))}
         />
         <StatsTable
           title="Which pages they opened"
-          columns={["Page", "Views", "First", "Enquiries"]}
+          columns={["Page", "Views", "WhatsApp", "Forms"]}
           rows={stats.byPage.map((row) => ({
             key: row.key,
             label: row.key === "unknown" ? "Not recorded" : pageLabel(row.key),
-            values: [count(row.views), count(row.visits), count(row.enquiries)],
+            values: [count(row.views), count(row.whatsapp), count(row.enquiries)],
           }))}
         />
 
         <p className="max-w-2xl text-sm text-brand-muted-600">
-          Counting began on 28 December 2026. Your own visits aren&apos;t counted in a browser that has
+          Counting began on 28 December 2026. A WhatsApp tap means the chat was opened, not that a message was sent. In the pages table, a form counts for the page where that visit started. Your own visits aren&apos;t counted in a browser that has
           opened this page. To see visits from a WhatsApp or Instagram post, share the link as
           coddify.in/?utm_source=whatsapp or coddify.in/?utm_source=instagram.
         </p>
