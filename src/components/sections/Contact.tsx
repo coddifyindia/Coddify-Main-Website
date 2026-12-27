@@ -8,8 +8,8 @@ export function Contact() {
   const wa = whatsappLink();
 
   return (
-    <section id="contact" className="bg-brand-bg py-20 sm:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="contact" className="bg-brand-bg py-14 sm:py-20">
+      <Container className="grid gap-8 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col gap-6">
           <SectionHeading
             align="left"

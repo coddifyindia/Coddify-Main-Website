@@ -7,27 +7,27 @@ import { pricingTiers, gstNote, maintenance, paymentTerms } from "@/content/pric
 
 export function Pricing() {
   return (
-    <section id="pricing" className="bg-brand-bg py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
+    <section id="pricing" className="bg-brand-bg py-14 sm:py-20">
+      <Container className="flex flex-col gap-8 sm:gap-12">
         <SectionHeading
           eyebrow="Packages"
           title="Simple pricing, paid only at the end"
           description="Pick the package that fits where your business is today. Every price includes a full year of free maintenance — and nothing is paid in advance."
         />
 
-        <div className="grid gap-6 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pricingTiers.map((tier) => (
             <div
               key={tier.id}
               className={cn(
-                "flex flex-col gap-6 rounded-2xl border bg-brand-surface p-6",
+                "relative flex flex-col gap-6 rounded-2xl border bg-brand-surface p-6",
                 tier.highlighted
                   ? "border-brand-violet-600 shadow-lg shadow-brand-violet-600/10 ring-1 ring-brand-violet-600"
                   : "border-brand-border",
               )}
             >
               {tier.highlighted ? (
-                <span className="w-fit rounded-full bg-brand-violet-100 px-3 py-1 text-xs font-semibold text-brand-violet-600">
+                <span className="absolute -top-3 left-6 rounded-full bg-brand-violet-600 px-3 py-1 text-xs font-semibold text-white">
                   Most popular
                 </span>
               ) : null}

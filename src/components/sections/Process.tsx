@@ -23,8 +23,8 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function Process() {
   return (
-    <section id="process" className="bg-brand-bg py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
+    <section id="process" className="bg-brand-bg py-14 sm:py-20">
+      <Container className="flex flex-col gap-8 sm:gap-12">
         <SectionHeading
           eyebrow="How we work"
           title="Six steps from idea to live website"
@@ -38,8 +38,8 @@ export function Process() {
                 key={step.step}
                 className="flex flex-col gap-4 rounded-2xl border border-brand-border border-t-4 border-t-brand-violet-600 bg-brand-surface p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-violet-600/10"
               >
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-violet-600 font-heading text-lg font-bold text-white">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-violet-600 font-heading text-lg font-bold text-white">
                     {step.step}
                   </span>
                   <h3 className="flex-1 font-heading text-lg font-bold text-brand-ink-900">{step.title}</h3>

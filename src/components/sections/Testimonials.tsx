@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
  */
 export function Testimonials() {
   return (
-    <section className="relative overflow-hidden bg-brand-ink-950 py-20 sm:py-28">
+    <section className="relative overflow-hidden bg-brand-ink-950 py-14 sm:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-violet-600/20 blur-3xl"
@@ -20,10 +20,10 @@ export function Testimonials() {
           <Sparkles className="size-4" />
           Now accepting founding clients
         </span>
-        <h2 className="max-w-2xl font-heading text-3xl font-bold text-white sm:text-4xl">
+        <h2 className="max-w-2xl font-heading text-3xl font-bold text-balance text-white sm:text-4xl">
           We&apos;re new — and that means you get our full attention on every project
         </h2>
-        <p className="max-w-xl text-brand-muted-200">
+        <p className="max-w-xl text-pretty text-brand-muted-200">
           As a founding client, you work directly with the two of us, not a rotating account team.
           Your feedback shapes how Coddify builds for every business after you.
         </p>

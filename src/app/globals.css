@@ -57,7 +57,19 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Keeps section headings clear of the sticky header (64px) when a menu link jumps to them. */
+  scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::selection {
+  background: var(--color-brand-violet-400);
+  color: var(--color-brand-ink-950);
 }
 
 body {

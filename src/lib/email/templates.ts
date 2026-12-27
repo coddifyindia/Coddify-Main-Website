@@ -1,12 +1,16 @@
 import "server-only";
 import { site } from "@/content/site";
+import { pageLabel } from "@/content/pages";
 import type { NewLead } from "@/lib/db/leads";
+import { sourceLabels } from "@/lib/stats/sources";
 
-const BRAND_NAVY = "#0f2a43";
-const BRAND_TEAL = "#0d9488";
-const BRAND_SLATE = "#475569";
-const BRAND_BORDER = "#e2e8f0";
-const BRAND_BG = "#f8fafc";
+// Email clients can't read the site's CSS tokens, so these repeat the values in globals.css.
+const BRAND_INK = "#1b1233";
+const BRAND_VIOLET = "#7442db";
+const BRAND_VIOLET_LIGHT = "#b794f6";
+const BRAND_MUTED = "#4e4766";
+const BRAND_BORDER = "#e4ddf3";
+const BRAND_BG = "#f6f3fc";
 
 function layout(bodyHtml: string): string {
   return `<!doctype html>
@@ -17,19 +21,19 @@ function layout(bodyHtml: string): string {
         <td align="center">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;border:1px solid ${BRAND_BORDER};overflow:hidden;">
             <tr>
-              <td style="background:${BRAND_NAVY};padding:24px 32px;">
+              <td style="background:${BRAND_INK};padding:24px 32px;">
                 <span style="font-size:20px;font-weight:800;color:#ffffff;">
-                  ${site.name}<span style="color:${BRAND_TEAL};">.in</span>
+                  ${site.name}<span style="color:${BRAND_VIOLET_LIGHT};">.in</span>
                 </span>
               </td>
             </tr>
             <tr>
-              <td style="padding:32px;color:${BRAND_NAVY};font-size:15px;line-height:1.6;">
+              <td style="padding:32px;color:${BRAND_INK};font-size:15px;line-height:1.6;">
                 ${bodyHtml}
               </td>
             </tr>
             <tr>
-              <td style="padding:20px 32px;border-top:1px solid ${BRAND_BORDER};color:${BRAND_SLATE};font-size:12px;">
+              <td style="padding:20px 32px;border-top:1px solid ${BRAND_BORDER};color:${BRAND_MUTED};font-size:12px;">
                 ${site.name} &middot; ${site.domain}
               </td>
             </tr>
@@ -52,14 +56,17 @@ function escapeHtml(value: string): string {
 
 function detailRow(label: string, value: string): string {
   return `<tr>
-    <td style="padding:6px 0;color:${BRAND_SLATE};font-size:13px;width:120px;vertical-align:top;">${label}</td>
-    <td style="padding:6px 0;color:${BRAND_NAVY};font-size:14px;">${value}</td>
+    <td style="padding:6px 0;color:${BRAND_MUTED};font-size:13px;width:120px;vertical-align:top;">${label}</td>
+    <td style="padding:6px 0;color:${BRAND_INK};font-size:14px;">${value}</td>
   </tr>`;
 }
 
 export function leadNotificationEmail(lead: NewLead): { subject: string; html: string; text: string } {
   const subject = `New enquiry from ${lead.businessName}`;
   const safeEmail = escapeHtml(lead.email);
+  const foundVia = lead.source ? sourceLabels[lead.source] : "Not known";
+  const firstPage = lead.landingPage ? pageLabel(lead.landingPage) : "Not known";
+  const statsUrl = process.env.STATS_KEY ? `${site.url}/stats/${process.env.STATS_KEY}` : null;
 
   const html = layout(`
     <h1 style="margin:0 0 16px;font-size:18px;font-weight:800;">New website enquiry</h1>
@@ -67,11 +74,14 @@ export function leadNotificationEmail(lead: NewLead): { subject: string; html: s
       ${detailRow("Name", escapeHtml(lead.name))}
       ${detailRow("Business", escapeHtml(lead.businessName))}
       ${detailRow("Phone", escapeHtml(lead.phone))}
-      ${detailRow("Email", `<a href="mailto:${safeEmail}" style="color:${BRAND_TEAL};">${safeEmail}</a>`)}
+      ${detailRow("Email", `<a href="mailto:${safeEmail}" style="color:${BRAND_VIOLET};">${safeEmail}</a>`)}
       ${detailRow("Business type", escapeHtml(lead.businessType))}
+      ${detailRow("Found us via", escapeHtml(foundVia))}
+      ${detailRow("First page", escapeHtml(firstPage))}
     </table>
-    <p style="margin:0 0 6px;font-size:13px;color:${BRAND_SLATE};">Message</p>
+    <p style="margin:0 0 6px;font-size:13px;color:${BRAND_MUTED};">Message</p>
     <p style="margin:0;padding:12px 16px;background:${BRAND_BG};border-radius:8px;white-space:pre-wrap;">${escapeHtml(lead.message)}</p>
+    ${statsUrl ? `<p style="margin:20px 0 0;font-size:13px;"><a href="${statsUrl}" style="color:${BRAND_VIOLET};">See visitor statistics</a></p>` : ""}
   `);
 
   const text = [
@@ -82,8 +92,11 @@ export function leadNotificationEmail(lead: NewLead): { subject: string; html: s
     `Phone: ${lead.phone}`,
     `Email: ${lead.email}`,
     `Business type: ${lead.businessType}`,
+    `Found us via: ${foundVia}`,
+    `First page: ${firstPage}`,
     "",
     lead.message,
+    ...(statsUrl ? ["", `Visitor statistics: ${statsUrl}`] : []),
   ].join("\n");
 
   return { subject, html, text };
@@ -102,10 +115,10 @@ export function leadConfirmationEmail(lead: NewLead): { subject: string; html: s
       We've received your enquiry for <strong>${escapeHtml(lead.businessName)}</strong> and someone from
       ${site.name} will get back to you within 24 hours.
     </p>
-    <p style="margin:0 0 6px;font-size:13px;color:${BRAND_SLATE};">What you told us</p>
+    <p style="margin:0 0 6px;font-size:13px;color:${BRAND_MUTED};">What you told us</p>
     <p style="margin:0;padding:12px 16px;background:${BRAND_BG};border-radius:8px;white-space:pre-wrap;">${escapeHtml(lead.message)}</p>
     ${waLine}
-    <p style="margin:20px 0 0;color:${BRAND_SLATE};font-size:13px;">
+    <p style="margin:20px 0 0;color:${BRAND_MUTED};font-size:13px;">
       Reply to this email any time — it goes straight to the ${site.name} team.
     </p>
   `);

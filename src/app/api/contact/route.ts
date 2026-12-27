@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { attributionSchema } from "@/lib/validations/attribution";
 import { contactFormSchema } from "@/lib/validations/contact";
 import { insertLead, markLeadNotified } from "@/lib/db/leads";
 import { sendLeadConfirmationEmail, sendLeadNotificationEmail } from "@/lib/email/resend";
@@ -25,7 +26,8 @@ export async function POST(request: Request) {
   }
 
   const { name, businessName, phone, email, businessType, message } = parsed.data;
-  const lead = { name, businessName, phone, email, businessType, message };
+  const attribution = attributionSchema.parse(body);
+  const lead = { name, businessName, phone, email, businessType, message, ...attribution };
 
   let leadId: string;
   try {

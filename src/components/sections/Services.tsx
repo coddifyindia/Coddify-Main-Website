@@ -12,8 +12,8 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function Services() {
   return (
-    <section id="services" className="py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
+    <section id="services" className="py-14 sm:py-20">
+      <Container className="flex flex-col gap-8 sm:gap-12">
         <SectionHeading
           eyebrow="What we do"
           title="Everything your business needs to show up online"

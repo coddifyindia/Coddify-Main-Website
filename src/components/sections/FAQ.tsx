@@ -5,8 +5,8 @@ import { faqItems } from "@/content/faq";
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
+    <section id="faq" className="py-14 sm:py-20">
+      <Container className="flex flex-col gap-8 sm:gap-12">
         <SectionHeading eyebrow="FAQ" title="Questions you might have" />
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
           {faqItems.map((item) => (

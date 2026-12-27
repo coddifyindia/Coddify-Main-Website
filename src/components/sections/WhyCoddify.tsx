@@ -12,8 +12,8 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function WhyCoddify() {
   return (
-    <section className="py-20 sm:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <section className="py-14 sm:py-20">
+      <Container className="grid gap-8 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <SectionHeading
           align="left"
           eyebrow="Why Coddify"

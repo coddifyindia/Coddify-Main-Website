@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
+import { VisitCounter } from "@/components/analytics/VisitCounter";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -27,10 +28,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${dmSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-brand-bg text-foreground">
         {children}
+        <VisitCounter />
       </body>
     </html>
   );

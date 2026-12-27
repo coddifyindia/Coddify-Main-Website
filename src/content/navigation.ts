@@ -8,3 +8,8 @@ export const navLinks: NavLink[] = [
   { href: "/#process", label: "How we work" },
   { href: "/#faq", label: "FAQ" },
 ];
+
+export const legalLinks: NavLink[] = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+];

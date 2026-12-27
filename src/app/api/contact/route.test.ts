@@ -80,6 +80,22 @@ describe("POST /api/contact", () => {
     expect(markLeadNotified).toHaveBeenCalledWith("lead-123");
   });
 
+  it("saves how the person found us, and drops a bad value without losing the enquiry", async () => {
+    insertLead.mockResolvedValue({ id: "lead-1" });
+    const { POST } = await import("./route");
+
+    await POST(makeRequest({ ...validPayload, source: "google", landingPage: "/works" }));
+    expect(insertLead).toHaveBeenLastCalledWith(
+      expect.objectContaining({ source: "google", landingPage: "/works" }),
+    );
+
+    const res = await POST(makeRequest({ ...validPayload, source: "<b>", landingPage: 7 }));
+    expect(res.status).toBe(200);
+    expect(insertLead).toHaveBeenLastCalledWith(
+      expect.objectContaining({ source: undefined, landingPage: undefined }),
+    );
+  });
+
   it("returns 500 and never emails when saving the lead fails", async () => {
     insertLead.mockRejectedValueOnce(new Error("db unreachable"));
 

@@ -11,9 +11,9 @@ const points = [
 export function TrustStrip() {
   return (
     <section className="border-b border-brand-border bg-brand-surface py-8">
-      <Container className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <Container className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
         {points.map(({ icon: Icon, label }) => (
-          <div key={label} className="flex items-center justify-center gap-2 text-center sm:justify-start sm:text-left">
+          <div key={label} className="flex items-center gap-2">
             <Icon className="size-5 shrink-0 text-brand-violet-600" />
             <span className="text-sm font-medium text-brand-ink-900">{label}</span>
           </div>

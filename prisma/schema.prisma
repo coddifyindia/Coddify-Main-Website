@@ -25,6 +25,22 @@ model Lead {
   businessType String   @map("business_type")
   message      String
   notified     Boolean  @default(false)
+  // How the person found us (see src/lib/stats/sources.ts) and the first page they opened.
+  source       String?
+  landingPage  String?  @map("landing_page")
 
   @@map("leads")
+}
+
+// Visitor statistics as daily totals. A "visit" is counted on the first page someone opens,
+// a "view" on every page. Never add anything here that could identify a visitor.
+model SiteStat {
+  day    DateTime @db.Date
+  page   String
+  source String
+  visits Int      @default(0)
+  views  Int      @default(0)
+
+  @@id([day, page, source])
+  @@map("site_stats")
 }

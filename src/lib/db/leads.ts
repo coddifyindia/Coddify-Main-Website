@@ -1,8 +1,9 @@
 import "server-only";
 import { getPrisma } from "@/lib/db/prisma";
+import type { Attribution } from "@/lib/validations/attribution";
 import type { ContactFormValues } from "@/lib/validations/contact";
 
-export type NewLead = Omit<ContactFormValues, "company_website">;
+export type NewLead = Omit<ContactFormValues, "company_website"> & Attribution;
 
 export async function insertLead(values: NewLead): Promise<{ id: string }> {
   const prisma = getPrisma();
@@ -14,6 +15,8 @@ export async function insertLead(values: NewLead): Promise<{ id: string }> {
       email: values.email,
       businessType: values.businessType,
       message: values.message,
+      source: values.source,
+      landingPage: values.landingPage,
     },
     select: { id: true },
   });

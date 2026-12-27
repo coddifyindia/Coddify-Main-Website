@@ -1,16 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useState, cloneElement, type ReactElement } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, CheckCircle2, AlertCircle, ArrowRight } from "lucide-react";
+import { Loader2, CheckCircle2, AlertCircle, ArrowRight, TriangleAlert } from "lucide-react";
+import { site } from "@/content/site";
+import { currentVisit } from "@/lib/stats/visit";
 import { cn } from "@/lib/utils";
 import { contactFormSchema, businessTypes, type ContactFormValues } from "@/lib/validations/contact";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
+// 16px text on phones: iOS zooms the page into any field with smaller text.
 const inputClasses =
-  "w-full rounded-lg border border-brand-muted-400/35 bg-white px-4 py-2.5 text-sm text-brand-ink-900 placeholder:text-brand-muted-400 transition-colors duration-150 hover:border-brand-muted-400/60 focus:border-brand-violet-600 focus:outline-none focus:ring-2 focus:ring-brand-violet-600/25";
+  "w-full rounded-lg border border-brand-muted-400/35 bg-white px-4 py-2.5 text-base text-brand-ink-900 sm:text-sm placeholder:text-brand-muted-400 transition-colors duration-150 hover:border-brand-muted-400/60 focus:border-brand-violet-600 focus:ring-1 focus:ring-brand-violet-600 focus:outline-none aria-invalid:border-red-600 aria-invalid:focus:ring-red-600";
 
 // Native <select> arrows can't be styled directly — paint a custom chevron as a background
 // image instead of the OS default, so it matches the rest of the form's brand colors.
@@ -31,6 +35,7 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
+    mode: "onTouched",
     defaultValues: {
       name: "",
       businessName: "",
@@ -43,11 +48,12 @@ export function ContactForm() {
 
   const onSubmit = async (values: ContactFormValues) => {
     setSubmitState("submitting");
+    const { source, landingPage } = currentVisit(window.location.pathname);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, source, landingPage }),
       });
 
       if (!res.ok) {
@@ -67,7 +73,7 @@ export function ContactForm() {
         <CheckCircle2 className="size-10 text-brand-violet-600" />
         <h3 className="font-heading text-lg font-bold text-brand-ink-900">Thanks — we&apos;ve got it!</h3>
         <p className="text-sm text-brand-muted-600">
-          We&apos;ll get back to you within 24 hours. You can also reach us directly on WhatsApp if it&apos;s urgent.
+          We&apos;ll get back to you within 24 hours. If it&apos;s urgent, write to {site.contactEmail}.
         </p>
         <button
           type="button"
@@ -96,13 +102,14 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name" htmlFor="name" error={errors.name?.message}>
-          <input id="name" type="text" className={inputClasses} placeholder="Priya Sharma" {...register("name")} />
+          <input id="name" type="text" autoComplete="name" className={inputClasses} placeholder="Priya Sharma" {...register("name")} />
         </Field>
 
         <Field label="Business name" htmlFor="businessName" error={errors.businessName?.message}>
           <input
             id="businessName"
             type="text"
+            autoComplete="organization"
             className={inputClasses}
             placeholder="Sharma Traders"
             {...register("businessName")}
@@ -113,6 +120,7 @@ export function ContactForm() {
           <input
             id="phone"
             type="tel"
+            autoComplete="tel"
             className={inputClasses}
             placeholder="+91 98765 43210"
             {...register("phone")}
@@ -123,6 +131,7 @@ export function ContactForm() {
           <input
             id="email"
             type="email"
+            autoComplete="email"
             className={inputClasses}
             placeholder="priya@example.com"
             {...register("email")}
@@ -169,7 +178,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitState === "submitting"}
-        className="group inline-flex items-center justify-center gap-2 self-start rounded-full bg-brand-violet-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-brand-violet-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-violet-700 hover:shadow-lg hover:shadow-brand-violet-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
+        className="group inline-flex items-center justify-center gap-2 rounded-full sm:self-start bg-brand-violet-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-brand-violet-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-violet-700 hover:shadow-lg hover:shadow-brand-violet-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:translate-y-0 disabled:opacity-60 disabled:shadow-none"
       >
         {submitState === "submitting" ? "Sending..." : "Send enquiry"}
         {submitState === "submitting" ? (
@@ -178,6 +187,14 @@ export function ContactForm() {
           <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
         )}
       </button>
+
+      <p className="text-sm text-brand-muted-600">
+        We only use these details to reply to you and prepare your quote. See our{" "}
+        <Link href="/privacy" className="font-semibold text-brand-violet-600 underline underline-offset-2">
+          Privacy
+        </Link>{" "}
+        page.
+      </p>
     </form>
   );
 }
@@ -210,7 +227,8 @@ function Field({
         "aria-describedby": error ? errorId : undefined,
       })}
       {error ? (
-        <p id={errorId} role="alert" className={cn("text-xs text-red-600")}>
+        <p id={errorId} role="alert" className="flex items-center gap-1.5 text-sm text-red-700">
+          <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
           {error}
         </p>
       ) : null}
