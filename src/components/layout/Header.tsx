@@ -1,17 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
-
-const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#pricing", label: "Packages" },
-  { href: "#process", label: "How we work" },
-  { href: "#faq", label: "FAQ" },
-];
+import { navLinks } from "@/content/navigation";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -19,24 +14,24 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-brand-border bg-brand-surface/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
-        <a href="#top" aria-label="Coddify home">
+        <Link href="/" aria-label="Coddify home">
           <Logo />
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-brand-muted-600 hover:text-brand-violet-600"
+              className="text-sm font-medium whitespace-nowrap text-brand-muted-600 hover:text-brand-violet-600"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hidden md:block">
-          <Button href="#contact" className="px-5 py-2.5 text-sm">
+          <Button href="/#contact" className="px-5 py-2.5 text-sm whitespace-nowrap">
             Get a Free Quote
           </Button>
         </div>
@@ -56,16 +51,16 @@ export function Header() {
         <div className="border-t border-brand-border bg-brand-surface md:hidden">
           <Container className="flex flex-col gap-4 py-4">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="text-sm font-medium text-brand-muted-600"
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <Button href="#contact" onClick={() => setOpen(false)}>
+            <Button href="/#contact" onClick={() => setOpen(false)}>
               Get a Free Quote
             </Button>
           </Container>

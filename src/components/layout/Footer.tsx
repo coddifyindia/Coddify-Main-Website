@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { navLinks } from "@/content/navigation";
 import { site, whatsappLink } from "@/content/site";
 
 export function Footer() {
@@ -17,10 +19,11 @@ export function Footer() {
 
         <div className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Quick links</h3>
-          <a href="#services" className="text-sm hover:text-white">Services</a>
-          <a href="#pricing" className="text-sm hover:text-white">Packages</a>
-          <a href="#process" className="text-sm hover:text-white">How we work</a>
-          <a href="#faq" className="text-sm hover:text-white">FAQ</a>
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="text-sm hover:text-white">
+              {link.label}
+            </Link>
+          ))}
         </div>
 
         <div className="flex flex-col gap-3">
@@ -43,7 +46,9 @@ export function Footer() {
 
         <div className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Get started</h3>
-          <a href="#contact" className="text-sm hover:text-white">Request a free quote</a>
+          <Link href="/#contact" className="text-sm hover:text-white">
+            Request a free quote
+          </Link>
         </div>
       </Container>
 
